@@ -1,3 +1,5 @@
+import { addFormError } from "./data_form_error.js";
+
 interface AddPlayerReq {
 	player_name: string,
 	player_team_info?: PlayerTeamInfo,
@@ -10,14 +12,14 @@ interface PlayerTeamInfo {
 }
 
 async function addPlayer() {
-	const formData = new FormData(form);
+	const formData = new FormData(player_form);
 
 	const addToTeam = document.getElementById("add-to-team-check") as HTMLInputElement;
 	const name = formData.get("form-player-name") as string;
 	const addingToTeam = formData.get("form-add-to-team") as string;
 
 	if (name.length == 0) {
-		addPlayerFormError(document.getElementById("form-player-name")!, "player name cannot be empty")
+		addFormError(document.getElementById("form-player-name")!, "player name cannot be empty")
 		return;
 	}
 
@@ -32,22 +34,22 @@ async function addPlayer() {
 
 		if (!/^[0-9]+$/.test(jerseyNum) || jerseyNum.length > 4 || jerseyNum.length == 0) {
 			console.log("DIE");
-			addPlayerFormError(document.getElementById("form-jersey-number")!, "jersey number must but an 4 digit integer");
+			addFormError(document.getElementById("form-jersey-number")!, "jersey number must but an 4 digit integer");
 			return;
 		}
 
 		if (!/^[0-9]+$/.test(teamId)) {
-			addPlayerFormError(document.getElementById("form-team-name")!, "team id must be a number");
+			addFormError(document.getElementById("form-team-name")!, "team id must be a number");
 			return;
 		}
 
 		if (jerseyName.length == 0) {
-			addPlayerFormError(document.getElementById("form-jersey-name")!, "jersey name cannot be empty");
+			addFormError(document.getElementById("form-jersey-name")!, "jersey name cannot be empty");
 			return;
 		}
 
 		if (teamId.length == 0) {
-			addPlayerFormError(document.getElementById("form-team-name")!, "team name cannot be empty");
+			addFormError(document.getElementById("form-team-name")!, "team name cannot be empty");
 			return;
 		}
 
@@ -71,12 +73,6 @@ async function addPlayer() {
 	}
 }
 
-function addPlayerFormError(element: HTMLElement, message: string) {
-	// modify the things to display error
-	element.classList.add("invalid-input");
-	console.log(message);
-}
-
 function addPlayerEvent(e: Event) {
 	if (e.preventDefault) {
 		e.preventDefault();
@@ -87,5 +83,5 @@ function addPlayerEvent(e: Event) {
 	return false;
 }
 
-const form = document.getElementById("add-player-form") as HTMLFormElement;
-form.addEventListener("submit", addPlayerEvent);
+const player_form = document.getElementById("add-player-form") as HTMLFormElement;
+player_form.addEventListener("submit", addPlayerEvent);

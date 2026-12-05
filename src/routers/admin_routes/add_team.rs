@@ -4,6 +4,7 @@ use axum::{Json, response::IntoResponse};
 use serde::Deserialize;
 use sqlx::Error as SqlxError;
 
+use crate::limits::{LOCATION_LIMIT, TEAM_NAME_LIMIT};
 use crate::state::AppState;
 
 #[derive(Deserialize)]
@@ -14,10 +15,7 @@ pub struct TeamCreationReq {
     captain_id: u32,
 }
 
-const TEAM_NAME_LIMIT: usize = 32;
-
 // again want to be like geo spacial data like "Golden, CO"
-const LOCATION_LIMIT: usize = 40;
 
 pub async fn add_team(
     State(state): State<AppState>,

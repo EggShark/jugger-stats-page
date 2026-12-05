@@ -5,6 +5,7 @@ use sqlx::Error as SqlError;
 use time::macros::format_description;
 use time::{Date, Timestamp};
 
+use crate::limits::{JERSEY_NAME_LIMIT, JERSEY_NUMBER_LIMIT};
 use crate::state::AppState;
 
 #[derive(Deserialize)]
@@ -21,6 +22,11 @@ pub async fn register_player(
     State(state): State<AppState>,
     Json(body): Json<RegistrationReq>,
 ) -> impl IntoResponse {
+    if body.jersey_name.len() > JERSEY_NAME_LIMIT || body.jersey_number.len() > JERSEY_NUMBER_LIMIT
+    {
+        return Err(StatusCode::BAD_REQUEST);
+    }
+
     // for testing
     let date = if let Some(date_str) = body.date {
         let format = format_description!("[year]-[month]-[day]");
@@ -31,8 +37,6 @@ pub async fn register_player(
     } else {
         Timestamp::now().date()
     };
-
-    // Make limit checks yk
 
     match sqlx::query!(
         "INSERT INTO leauge_registrations (jersey_name, jersey_number, player_id, team_id, date) VALUES ($1, $2, $3, $4, $5)",

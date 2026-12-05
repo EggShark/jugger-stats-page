@@ -15,7 +15,8 @@
             height: 100%;
         }
     </style>
-    <script src="/js/add_player.js" defer></script>
+    <script src="/js/add_player.js" type="module"></script>
+    <script src="/js/add_team.js" type="module"></script>
     <script src="js/data_entry_front.js" defer></script>
 </head>
 <body>
@@ -100,12 +101,14 @@
 			<div class="add-team-form">
 				<form id="add-team-form">
 					<label>Team name:</label>
-					<input type="text" name="team-form-name">
+					<input type="text" name="team-form-name" id="team-form-name">
 					<br>
 					<label>Team Location:</label>
-					<input type="text" name="team-form-location">
-					<label>Captian id:</label>
-					<input type="text" name="team-form-captian-id">
+					<input type="text" name="team-form-location" id="team-form-location">
+					<label>Captain id:</label>
+					<input type="text" name="team-form-captain-id" id="team-form-captain-id">
+					<br>
+					<input type="submit" value="Add team" id="add-team-from-submit">
 				</form>
 			</div>
 			<div class="teams-table-area">
