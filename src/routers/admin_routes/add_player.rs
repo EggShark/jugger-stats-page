@@ -6,6 +6,7 @@ use axum::{
 use serde::Deserialize;
 use sqlx::{Error as SqlError, postgres::PgDatabaseError};
 
+use crate::limits::{JERSEY_NAME_LIMIT, JERSEY_NUMBER_LIMIT, PLAYER_NAME_LIMIT};
 use crate::{routers::auth::UserClaim, state::AppState};
 
 #[derive(Deserialize)]
@@ -20,10 +21,6 @@ pub struct PlayerTeamInfo {
     player_jersey_num: String,
     player_jersey_name: String,
 }
-
-const PLAYER_NAME_LIMIT: usize = 50;
-const JERSEY_NAME_LIMIT: usize = 32;
-const JERSEY_NUMBER_LIMIT: usize = 4;
 
 // no need user claims we know you are an admin rn
 pub async fn add_player(

@@ -1,0 +1,3 @@
+pub const PLAYER_NAME_LIMIT: usize = 50;
+pub const JERSEY_NAME_LIMIT: usize = 32;
+pub const JERSEY_NUMBER_LIMIT: usize = 4;
