@@ -110,3 +110,7 @@ html, body {
 .data-table-entry td:nth-child(odd) {
 	background-color: darkgrey;
 }
+
+/*.form-drop-down {
+	background: url("/others/down-arrow.svg") no-repeat, right, center;
+}*/

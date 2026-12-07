@@ -1,3 +1,5 @@
+import { fillTZOptions } from "./time_zone_selector.js";
+
 const playerButton = document.getElementById("player-nav-button") as HTMLButtonElement;
 const teamButton = document.getElementById("team-nav-button") as HTMLButtonElement;
 const eventButton = document.getElementById("event-nav-button") as HTMLButtonElement;
@@ -29,3 +31,5 @@ function toggleArea(button_id: number) {
 		buttons[i]?.classList.remove("data-bar-button-selected");
 	}
 }
+
+fillTZOptions(document.getElementById("timezone-datalist") as HTMLDataListElement);
