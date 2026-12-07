@@ -1,3 +1,4 @@
+mod add_event;
 mod add_player;
 mod add_registration;
 mod add_team;
@@ -20,6 +21,7 @@ use crate::{
 use rusty_paseto::prelude::*;
 use sqlx::Error as SqlError;
 
+use add_event::add_event;
 use add_player::add_player;
 use add_team::add_team;
 use data_fetchers::{get_players, get_teams};
@@ -68,6 +70,7 @@ pub fn make_admin_routes(state: AppState) -> Router {
         .route("/admin/add_player", post(add_player))
         .route("/admin/add_team", post(add_team))
         .route("/admin/register_player", post(register_player))
+        .route("/admin/add_event", post(add_event))
         .route("/admin/get_teams", get(get_teams))
         .route("/admin/get_players", get(get_players))
         .layer(middleware::from_fn_with_state(state.clone(), check_admin))
