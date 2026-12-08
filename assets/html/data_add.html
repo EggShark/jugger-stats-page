@@ -17,6 +17,7 @@
     </style>
     <script src="/js/add_player.js" type="module"></script>
     <script src="/js/add_team.js" type="module"></script>
+    <script src="js/add_event.js" type="module"></script>
     <script src="js/data_entry_front.js" type="module"></script>
 </head>
 <body>
@@ -138,12 +139,12 @@
 	<div class="specific-area event-area-div hidden" id="event-data-div">
 		<p> hi im the event area div </p>
 		<div class="area-content-div">
-			<form>
+			<form id="event-form">
 				<label>Event name:</label>
 				<input type="text" name="event-form-name" id="event-form-name">
 				<br>
 				<label>Event Start time:</label>
-				<input type="datetime-local" id="event-from-start-time">
+				<input type="datetime-local" id="event-form-start-time">
 				<!-- gets filled in from TS -->
 				<input id="event-form-start-tz" name="timezone" type="text" list="timezone-datalist" class="form-drop-down">
 				<datalist id="timezone-datalist"></datalist>
@@ -154,6 +155,7 @@
 				<br>
 				<label>Event location:</label>
 				<input id="event-form-location" type="text">
+				<input id="event-form-submit" type="submit">
 			</form>
 		</div>
 	</div>

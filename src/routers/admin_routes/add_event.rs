@@ -25,7 +25,9 @@ pub async fn add_event(
     }
 
     // parse
-    let time_format = format_description!("[day]-[month]-[year] [hour]:[minute] [offset_hour]");
+    let time_format = format_description!(
+        "[year]-[month]-[day]T[hour]:[minute] UTC[offset_hour sign:mandatory]:[offset_minute]"
+    );
 
     let start_time = if let Ok(time) = OffsetDateTime::parse(&body.start_time, &time_format) {
         time
