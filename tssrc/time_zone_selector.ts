@@ -121,10 +121,59 @@ const timezoneOffsets: Record<string, string> = {
 	"Line Islands Time": "UTC+14:00",
 } as const;
 
+const offsetToTimezoneNames: Record<number, string[]> = {
+	720: ["International Date Line West"],
+	660: ["Samoa Standard Time", "Niue Time"],
+	600: ["Hawaii–Aleutian Standard Time", "Cook Island Time", "Tahiti Time"],
+	570: ["Marquesas Time"],
+	540: ["Alaska Standard Time", "Hawaii–Aleutian Daylight Time", "Gambier Time"],
+	480: ["Pacific Standard Time", "Alaska Daylight Time", "Pitcairn Standard Time"],
+	420: ["Mountain Standard Time", "Pacific Daylight Time"],
+	360: ["Central Standard Time", "Mountain Daylight Time", "Galapagos Time", "Easter Island Standard Time"],
+	300: ["Eastern Standard Time", "Central Daylight Time", "Colombia Time", "Peru Time", "Cuba Standard Time", "Easter Island Summer Time"],
+	240: ["Atlantic Standard Time", "Eastern Daylight Time", "Cuba Daylight Time", "Venezuela Time", "Bolivia Time", "Amazon Time", "Chile Standard Time"],
+	210: ["Newfoundland Standard Time"],
+	180: ["Atlantic Daylight Time", "Brasilia Time", "Argentina Time", "Uruguay Standard Time", "Chile Summer Time"],
+	150: ["Newfoundland Daylight Time"],
+	120: ["Fernando de Noronha Time", "South Georgia Time", "West Greenland Time"],
+	60: ["Azores Standard Time", "Cape Verde Time", "East Greenland Time", "West Greenland Summer Time"],
+	0: ["Coordinated Universal Time", "Greenwich Mean Time", "Western European Time", "Azores Summer Time", "East Greenland Summer Time"],
+	[-60]: ["Central European Time", "Western European Summer Time", "British Summer Time", "Irish Standard Time", "West Africa Time"],
+	[-120]: ["Eastern European Time", "Central European Summer Time", "Central Africa Time", "South Africa Standard Time", "Israel Standard Time"],
+	[-180]: ["Moscow Standard Time", "Eastern European Summer Time", "Israel Daylight Time", "Arabia Standard Time", "East Africa Time", "Turkey Time"],
+	[-210]: ["Iran Standard Time"],
+	[-240]: ["Gulf Standard Time", "Samara Time", "Azerbaijan Time", "Georgia Standard Time", "Armenia Time", "Mauritius Time"],
+	[-270]: ["Iran Daylight Time", "Afghanistan Time"],
+	[-300]: ["Pakistan Standard Time", "Uzbekistan Time", "Yekaterinburg Time", "Maldives Time"],
+	[-330]: ["Indian Standard Time", "Sri Lanka Standard Time"],
+	[-345]: ["Nepal Time"],
+	[-360]: ["Bangladesh Standard Time", "Omsk Time", "Bhutan Time", "Kyrgyzstan Time"],
+	[-390]: ["Myanmar Time", "Cocos Islands Time"],
+	[-420]: ["Indochina Time", "Western Indonesia Time", "Krasnoyarsk Time"],
+	[-480]: ["China Standard Time", "Australian Western Standard Time", "Singapore Standard Time", "Philippine Standard Time", "Central Indonesia Time", "Irkutsk Time"],
+	[-525]: ["Australian Central Western Standard Time"],
+	[-540]: ["Japan Standard Time", "Korea Standard Time", "Eastern Indonesia Time", "Yakutsk Time"],
+	[-570]: ["Australian Central Standard Time"],
+	[-600]: ["Australian Eastern Standard Time", "Chamorro Standard Time", "Vladivostok Time", "Papua New Guinea Time"],
+	[-630]: ["Australian Central Daylight Time", "Lord Howe Standard Time"],
+	[-660]: ["Australian Eastern Daylight Time", "Lord Howe Daylight Time", "Solomon Islands Time", "New Caledonia Time", "Magadan Time"],
+	[-720]: ["New Zealand Standard Time", "Fiji Standard Time", "Kamchatka Time", "Marshall Islands Time"],
+	[-765]: ["Chatham Standard Time"],
+	[-780]: ["New Zealand Daylight Time", "Fiji Summer Time", "Tonga Time", "Samoa Daylight Time"],
+	[-825]: ["Chatham Daylight Time"],
+	[-840]: ["Line Islands Time"],
+} as const;
+
 export function fillTZOptions(select: HTMLDataListElement) {
 	for (const locale of Object.keys(timezoneOffsets)) {
 		const child = document.createElement("option") as HTMLOptionElement;
 		child.text = locale;
 		select.appendChild(child);
 	}
+}
+
+export function setPlaceholderToLocal(input: HTMLInputElement) {
+	const date = new Date();
+	const offset = date.getTimezoneOffset();
+	input.value = offsetToTimezoneNames[offset]![0]!;
 }

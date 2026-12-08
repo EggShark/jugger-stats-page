@@ -1,4 +1,4 @@
-import { fillTZOptions } from "./time_zone_selector.js";
+import { fillTZOptions, setPlaceholderToLocal } from "./time_zone_selector.js";
 
 const playerButton = document.getElementById("player-nav-button") as HTMLButtonElement;
 const teamButton = document.getElementById("team-nav-button") as HTMLButtonElement;
@@ -33,3 +33,5 @@ function toggleArea(button_id: number) {
 }
 
 fillTZOptions(document.getElementById("timezone-datalist") as HTMLDataListElement);
+setPlaceholderToLocal(document.getElementById("event-form-start-tz") as HTMLInputElement);
+setPlaceholderToLocal(document.getElementById("event-form-end-tz") as HTMLInputElement);
