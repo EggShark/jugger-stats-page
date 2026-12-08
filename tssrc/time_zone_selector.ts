@@ -5,98 +5,98 @@ const timezoneOffsets: Record<string, string> = {
 
 	"Hawaii–Aleutian Standard Time": "UTC-10:00",
 
-	"Marquesas Time": "UTC-9:30",
+	"Marquesas Time": "UTC-09:30",
 
-	"Hawaii–Aleutian Daylight Time": "UTC-9:00",
+	"Hawaii–Aleutian Daylight Time": "UTC-09:00",
 
-	"Pacific Standard Time": "UTC-8:00",
-	"Alaska Daylight Time": "UTC-8:00",
+	"Pacific Standard Time": "UTC-08:00",
+	"Alaska Daylight Time": "UTC-08:00",
 
-	"Mountain Standard Time": "UTC-7:00",
-	"Pacific Daylight Time": "UTC-7:00",
+	"Mountain Standard Time": "UTC-07:00",
+	"Pacific Daylight Time": "UTC-07:00",
 
-	"Central Standard Time": "UTC-6:00",
-	"Mountain Daylight Time": "UTC-6:00",
+	"Central Standard Time": "UTC-06:00",
+	"Mountain Daylight Time": "UTC-06:00",
 
-	"Eastern Standard Time": "UTC-5:00",
-	"Central Daylight Time": "UTC-5:00",
+	"Eastern Standard Time": "UTC-05:00",
+	"Central Daylight Time": "UTC-05:00",
 
-	"Atlantic Standard Time": "UTC-4:00",
-	"Eastern Daylight Time": "UTC-4:00",
+	"Atlantic Standard Time": "UTC-04:00",
+	"Eastern Daylight Time": "UTC-04:00",
 
-	"Newfoundland Standard Time": "UTC-3:30",
+	"Newfoundland Standard Time": "UTC-03:30",
 
-	"Brasilia Time": "UTC-3:00",
-	"Argentina Time": "UTC-3:00",
-	"Atlantic Daylight Time": "UTC-3:00",
+	"Brasilia Time": "UTC-03:00",
+	"Argentina Time": "UTC-03:00",
+	"Atlantic Daylight Time": "UTC-03:00",
 
-	"Newfoundland Daylight Time": "UTC-2:30",
+	"Newfoundland Daylight Time": "UTC-02:30",
 
-	"Fernando de Noronha Time": "UTC-2:00",
-	"West Greenland Time": "UTC-2:00",
+	"Fernando de Noronha Time": "UTC-02:00",
+	"West Greenland Time": "UTC-02:00",
 
-	"Azores Standard Time": "UTC-1:00",
-	"Cape Verde Time": "UTC-1:00",
+	"Azores Standard Time": "UTC-01:00",
+	"Cape Verde Time": "UTC-01:00",
 
-	"Greenwich Mean Time": "UTC+0:00",
-	"Western European Time": "UTC+0:00",
-	"Coordinated Universal Time": "UTC+0:00",
+	"Greenwich Mean Time": "UTC+00:00",
+	"Western European Time": "UTC+00:00",
+	"Coordinated Universal Time": "UTC+00:00",
 
-	"Central European Time": "UTC+1:00",
-	"West Africa Time": "UTC+1:00",
-	"British Summer Time": "UTC+1:00",
-	"Irish Standard Time": "UTC+1:00",
+	"Central European Time": "UTC+01:00",
+	"West Africa Time": "UTC+01:00",
+	"British Summer Time": "UTC+01:00",
+	"Irish Standard Time": "UTC+01:00",
 
-	"Eastern European Time": "UTC+2:00",
-	"Central Africa Time": "UTC+2:00",
-	"South Africa Standard Time": "UTC+2:00",
-	"Central European Summer Time": "UTC+2:00",
+	"Eastern European Time": "UTC+02:00",
+	"Central Africa Time": "UTC+02:00",
+	"South Africa Standard Time": "UTC+02:00",
+	"Central European Summer Time": "UTC+02:00",
 
-	"Moscow Standard Time": "UTC+3:00",
-	"Arabia Standard Time": "UTC+3:00",
-	"East Africa Time": "UTC+3:00",
-	"Eastern European Summer Time": "UTC+3:00",
+	"Moscow Standard Time": "UTC+03:00",
+	"Arabia Standard Time": "UTC+03:00",
+	"East Africa Time": "UTC+03:00",
+	"Eastern European Summer Time": "UTC+03:00",
 
-	"Iran Standard Time": "UTC+3:30",
+	"Iran Standard Time": "UTC+03:30",
 
-	"Gulf Standard Time": "UTC+4:00",
-	"Samara Time": "UTC+4:00",
+	"Gulf Standard Time": "UTC+04:00",
+	"Samara Time": "UTC+04:00",
 
-	"Afghanistan Time": "UTC+4:30",
+	"Afghanistan Time": "UTC+04:30",
 
-	"Pakistan Standard Time": "UTC+5:00",
-	"Uzbekistan Time": "UTC+5:00",
-	"Yekaterinburg Time": "UTC+5:00",
+	"Pakistan Standard Time": "UTC+05:00",
+	"Uzbekistan Time": "UTC+05:00",
+	"Yekaterinburg Time": "UTC+05:00",
 
-	"Indian Standard Time": "UTC+5:30",
-	"Sri Lanka Standard Time": "UTC+5:30",
+	"Indian Standard Time": "UTC+05:30",
+	"Sri Lanka Standard Time": "UTC+05:30",
 
-	"Nepal Time": "UTC+5:45",
+	"Nepal Time": "UTC+05:45",
 
-	"Indian/Chagos": "UTC+6:00",
-	"Bangladesh Standard Time": "UTC+6:00",
-	"Omsk Time": "UTC+6:00",
+	"Indian/Chagos": "UTC+06:00",
+	"Bangladesh Standard Time": "UTC+06:00",
+	"Omsk Time": "UTC+06:00",
 
-	"Myanmar Time": "UTC+6:30",
+	"Myanmar Time": "UTC+06:30",
 
-	"Indochina Time": "UTC+7:00",
-	"Western Indonesia Time": "UTC+7:00",
-	"Krasnoyarsk Time": "UTC+7:00",
+	"Indochina Time": "UTC+07:00",
+	"Western Indonesia Time": "UTC+07:00",
+	"Krasnoyarsk Time": "UTC+07:00",
 
-	"China Standard Time": "UTC+8:00",
-	"Australian Western Standard Time": "UTC+8:00",
-	"Singapore Standard Time": "UTC+8:00",
-	"Philippine Standard Time": "UTC+8:00",
+	"China Standard Time": "UTC+08:00",
+	"Australian Western Standard Time": "UTC+08:00",
+	"Singapore Standard Time": "UTC+08:00",
+	"Philippine Standard Time": "UTC+08:00",
 
-	"Australian Central Western Standard Time": "UTC+8:45",
+	"Australian Central Western Standard Time": "UTC+08:45",
 
-	"Pacific/Palau": "UTC+9:00",
-	"Japan Standard Time": "UTC+9:00",
-	"Korea Standard Time": "UTC+9:00",
-	"Eastern Indonesia Time": "UTC+9:00",
-	"Yakutsk Time": "UTC+9:00",
+	"Pacific/Palau": "UTC+09:00",
+	"Japan Standard Time": "UTC+09:00",
+	"Korea Standard Time": "UTC+09:00",
+	"Eastern Indonesia Time": "UTC+09:00",
+	"Yakutsk Time": "UTC+09:00",
 
-	"Australian Central Standard Time": "UTC+9:30",
+	"Australian Central Standard Time": "UTC+09:30",
 
 	"Australian Eastern Standard Time": "UTC+10:00",
 	"Vladivostok Time": "UTC+10:00",
