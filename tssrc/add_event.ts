@@ -8,6 +8,8 @@ interface AddEventBody {
     location: String,
 }
 
+const zeroPad = (num: number, places: number) => String(num).padStart(places, '0')
+
 async function addEvent() {
 	const eventNameInput = document.getElementById("event-form-name") as HTMLInputElement;
 	const eventLocationIput = document.getElementById("event-form-location") as HTMLInputElement;
@@ -53,8 +55,8 @@ async function addEvent() {
 	}
 	time_zone = timezoneOffsets[time_zone]!;
 	// construct strings
-	const eventStartStr = `${start_time.getFullYear()}-${start_time.getMonth()}-${start_time.getDay()}T${start_time.getHours()}:${start_time.getMinutes()} UTC${time_zone}`;
-	const eventEndStr = `${end_time.getFullYear()}-${end_time.getMonth()}-${end_time.getDay()}T${end_time.getHours()}:${end_time.getMinutes()} UTC${time_zone}`;
+	const eventStartStr = `${start_time.getFullYear()}-${zeroPad(start_time.getMonth(), 2)}-${zeroPad(start_time.getDate(), 2)}T${zeroPad(start_time.getHours(), 2)}:${zeroPad(start_time.getMinutes(), 2)} ${time_zone}`;
+	const eventEndStr = `${end_time.getFullYear()}-${zeroPad(end_time.getMonth(), 2)}-${zeroPad(end_time.getDate(), 2)}T${zeroPad(end_time.getHours(), 2)}:${zeroPad(end_time.getMinutes(), 2)} ${time_zone}`;
 
 	const body: AddEventBody = {
 		name: name,
@@ -66,7 +68,7 @@ async function addEvent() {
 	const res = await fetch("/admin/add_event", {
 		method: "POST",
 		headers: {
-			"Content-Type": "application/json"
+			'Content-Type': 'application/json'
 		},
 		body: JSON.stringify(body)
 	});
