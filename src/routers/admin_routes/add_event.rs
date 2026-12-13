@@ -40,6 +40,11 @@ pub async fn add_event(
     } else {
         return Err(StatusCode::BAD_REQUEST);
     };
+
+    if start_time > end_time {
+        return Err(StatusCode::BAD_REQUEST);
+    }
+
     // insert
     // TODO: Assign owner of events/modifier
 

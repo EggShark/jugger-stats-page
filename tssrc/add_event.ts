@@ -48,6 +48,11 @@ async function addEvent() {
 		return;
 	}
 
+	if (start_time > end_time) {
+		addFormError(eventStartInput, "event start time must be before end time");
+		return;
+	}
+
 	let time_zone = eventTZInput.value;
 	if (timezoneOffsets[time_zone] == undefined) {
 		addFormError(eventTZInput, "event time zone must be a valid timze zone from drop down");
