@@ -1,4 +1,4 @@
-const timezoneOffsets: Record<string, string> = {
+export const timezoneOffsets: Record<string, string> = {
 	"International Date Line West": "UTC-12:00",
 
 	"Samoa Standard Time": "UTC-11:00",
@@ -121,7 +121,7 @@ const timezoneOffsets: Record<string, string> = {
 	"Line Islands Time": "UTC+14:00",
 } as const;
 
-const offsetToTimezoneNames: Record<number, string[]> = {
+export const offsetToTimezoneNames: Record<number, string[]> = {
 	720: ["International Date Line West"],
 	660: ["Samoa Standard Time", "Niue Time"],
 	600: ["Hawaii–Aleutian Standard Time", "Cook Island Time", "Tahiti Time"],
